@@ -1,0 +1,148 @@
+.grav-page {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 208px 1fr;
+  gap: 10px;
+  padding: 10px 14px 12px;
+}
+.grav-worlds {
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 4px;
+  overflow: auto;
+}
+.grav-world {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 13.5px;
+  padding: 2px;
+  min-height: 54px;
+}
+.grav-world img {
+  height: 32px;
+  width: 52px;
+  object-fit: contain;
+}
+.grav-world:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.grav-world.on {
+  border-color: var(--warn);
+  background: var(--panel-3);
+}
+.grav-world i {
+  position: absolute;
+  right: 4px;
+  top: 2px;
+  font-size: 12px;
+  font-style: normal;
+}
+.grav-main {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+}
+.grav-main > .tabs {
+  grid-column: 1 / -1;
+}
+.grav-view {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+.grav-note {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  max-width: 320px;
+  background: rgba(8, 10, 32, 0.75);
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.grav-side {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+}
+.grav-side h2 {
+  font-size: 28px;
+}
+.grav-side h3 {
+  font-size: 18px;
+}
+.grav-air {
+  align-self: flex-start;
+}
+.jump-btn {
+  touch-action: none;
+}
+.center {
+  text-align: center;
+}
+.grav-result {
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 700;
+}
+.grav-result.tall {
+  flex: 1;
+}
+.grav-result .big {
+  font-family: var(--font-head);
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--warn);
+}
+.grav-scale {
+  margin-top: auto;
+  background: rgba(124, 140, 255, 0.12);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.grav-things {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0;
+}
+.grav-things .btn {
+  font-size: 20px;
+}
+.grav-kg {
+  font-family: var(--font-head);
+  font-size: 26px;
+  color: var(--accent-2);
+}
+.drop-items {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+.drop-items .btn {
+  font-size: 20px;
+  padding: 3px 9px;
+}

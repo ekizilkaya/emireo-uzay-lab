@@ -1,0 +1,230 @@
+.rocket-page {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 262px 1fr 272px;
+  gap: 10px;
+  padding: 10px 14px 12px;
+}
+.rocket-parts,
+.rocket-stats {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+}
+.rocket-parts.locked {
+  opacity: 0.6;
+}
+.rocket-slot {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 8px 10px;
+}
+.rocket-slot h3 {
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.rocket-slot small {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+.rocket-x {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  font-size: 16px;
+}
+.rocket-x:hover {
+  color: var(--danger);
+}
+.rocket-sizes,
+.rocket-cargos {
+  display: flex;
+  gap: 5px;
+}
+.rocket-sizes .btn,
+.rocket-cargos .btn {
+  flex: 1;
+  padding: 4px 4px;
+}
+.rocket-cargos .btn {
+  font-size: 20px;
+}
+.rocket-add {
+  border-style: dashed;
+}
+.rocket-view {
+  position: relative;
+  overflow: hidden;
+}
+.rocket-hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.rocket-hud .chip {
+  font-size: 17px;
+  min-width: 118px;
+  background: rgba(8, 10, 32, 0.8);
+}
+.rocket-fuel {
+  margin-left: auto;
+  background: rgba(8, 10, 32, 0.8);
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-weight: 800;
+  font-size: 14px;
+  width: 190px;
+}
+.rocket-fuel div {
+  height: 12px;
+  border-radius: 8px;
+  background: #2a3166;
+  overflow: hidden;
+}
+.rocket-fuel i {
+  display: block;
+  height: 100%;
+  background: var(--accent-2);
+}
+.rocket-fuel i.low {
+  background: var(--danger);
+}
+.rocket-sep {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+}
+.rocket-sep:hover:not(:disabled),
+.rocket-sep:active:not(:disabled) {
+  transform: translateX(-50%) scale(1.04);
+}
+.rocket-sep.ready {
+  animation: sep-pulse 500ms ease infinite;
+}
+@keyframes sep-pulse {
+  50% {
+    box-shadow: 0 0 0 14px rgba(255, 212, 59, 0.25);
+  }
+}
+.rocket-praise {
+  position: absolute;
+  left: 50%;
+  top: 76px;
+  transform: translateX(-50%);
+  font-family: var(--font-head);
+  font-size: 26px;
+  color: var(--warn);
+  text-shadow: 0 2px 8px #000;
+  animation: praise 2.2s ease both;
+  white-space: nowrap;
+}
+@keyframes praise {
+  0% {
+    opacity: 0;
+    margin-top: 20px;
+  }
+  15%,
+  75% {
+    opacity: 1;
+    margin-top: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.rocket-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22%;
+  margin: 0 auto;
+  width: min(440px, 92%);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  font-weight: 700;
+}
+.rocket-card.low {
+  top: auto;
+  bottom: 14px;
+  background: rgba(20, 24, 66, 0.94);
+}
+.rocket-card h2 {
+  color: var(--warn);
+  font-size: 26px;
+}
+.rocket-goals {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gauge {
+  position: relative;
+  height: 16px;
+  border-radius: 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  margin: 4px 0;
+}
+.gauge.tall {
+  margin: 30px 0 28px;
+}
+.gauge i {
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #38c99a, #7ff0cb);
+  transition: width 250ms ease;
+}
+.gauge i.bad {
+  background: var(--danger);
+}
+.gauge em {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--warn);
+  border-radius: 2px;
+}
+.gauge em span {
+  position: absolute;
+  left: 50%;
+  top: -26px;
+  transform: translateX(-50%);
+  font-size: 18px;
+  font-style: normal;
+}
+.gauge em span.down {
+  top: 26px;
+}
+.field-label b.bad {
+  color: var(--danger);
+}
+.rocket-finds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24px;
+  margin-top: auto;
+}
+.rocket-finds .off {
+  filter: grayscale(1) brightness(0.45);
+}

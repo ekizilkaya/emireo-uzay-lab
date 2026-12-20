@@ -1,0 +1,456 @@
+.solar-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.solar-stage {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+.solar-stage:active {
+  cursor: grabbing;
+}
+.solar-lenses {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 5;
+}
+.solar-lenses .tab {
+  background: rgba(16, 20, 58, 0.85);
+}
+.solar-lenses .tab.active {
+  background: var(--panel-3);
+}
+.planet-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: rgba(8, 10, 32, 0.6);
+  border: 1px solid transparent;
+  color: color-mix(in srgb, var(--c) 45%, #fff);
+  border-radius: 999px;
+  padding: 0 8px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.planet-label:hover,
+.planet-label.on {
+  border-color: var(--c);
+  background: rgba(8, 10, 32, 0.9);
+}
+.planet-label.kind-uydu,
+.planet-label.kind-cuce,
+.planet-label.kind-kuyruklu {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.planet-label-star {
+  color: var(--gold);
+  margin-left: 4px;
+}
+.solar-fallback {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 46%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.solar-time {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  z-index: 5;
+}
+.solar-date {
+  font-family: var(--font-head);
+  font-size: 17px;
+  min-width: 178px;
+}
+.solar-speeds {
+  display: flex;
+  gap: 4px;
+}
+.solar-note {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  max-width: 400px;
+  text-align: right;
+  pointer-events: none;
+}
+
+/* ---------- Dünya kartı ---------- */
+.world-card {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  width: 430px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  border-color: color-mix(in srgb, var(--c) 55%, var(--line));
+  animation: slide-in-right 220ms ease;
+  overflow: hidden;
+}
+.wc-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 10px 10px 16px;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--c) 30%, transparent), transparent 75%);
+}
+.wc-ball {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  user-select: none;
+}
+.wc-ball.wide {
+  width: 118px;
+}
+.wc-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.wc-title h2 {
+  font-size: 32px;
+  line-height: 1;
+}
+.wc-body {
+  flex: 1;
+  overflow: auto;
+  padding: 10px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wc-wow b {
+  color: var(--warn);
+}
+.wc-stats {
+  margin: 0;
+  display: grid;
+  gap: 1px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: none;
+}
+.wc-stats div {
+  display: grid;
+  grid-template-columns: 122px 1fr;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 5px 12px;
+}
+.wc-stats dt {
+  color: var(--text-dim);
+  font-weight: 700;
+}
+.wc-stats dd {
+  margin: 0;
+  font-weight: 800;
+}
+.wc-moons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.wc-parent {
+  align-self: flex-start;
+}
+.wc-riddle {
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wc-riddle.solved {
+  border: 2px solid var(--ok);
+}
+.wc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wc-options .btn {
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 15px;
+}
+.wc-options .btn.tried {
+  opacity: 0.5;
+}
+.wc-after {
+  font-weight: 700;
+}
+.wc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 2px solid var(--line);
+}
+.wc-actions .btn {
+  flex: 1 1 auto;
+  padding: 8px 10px;
+}
+
+/* ---------- Gerçek boylar ---------- */
+.lineup {
+  --u: calc((var(--app-w, 100vw) - 88px) / 60);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(900px 500px at 0% 45%, rgba(255, 160, 40, 0.2), transparent 70%);
+}
+.app-scaled .lineup {
+  --u: calc((max(var(--app-w, 100vw), 1280px) - 88px) / 60);
+}
+.lineup-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 50px 2vw 0 calc(var(--u) * 6.5);
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+.lineup-sun {
+  position: absolute;
+  width: calc(var(--u) * 109);
+  height: calc(var(--u) * 109);
+  left: calc(var(--u) * -103.8);
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 50%, #ffdf7e 80%, #ffb52e 94%, #ff8a1f 100%);
+  box-shadow: 0 0 80px 20px rgba(255, 150, 40, 0.6);
+}
+.lineup-sun span {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+  color: #5a2500;
+  font-family: var(--font-head);
+  font-size: 22px;
+}
+.lineup-item {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.lineup-ball {
+  position: relative;
+  display: block;
+  transition: transform 200ms ease;
+}
+.lineup-ball > img {
+  width: 100%;
+  display: block;
+}
+.lineup-item:hover .lineup-ball {
+  transform: scale(1.04);
+}
+.lineup-name {
+  position: absolute;
+  top: calc(100% + 8px);
+  font-weight: 800;
+  font-size: 15px;
+}
+.lineup-item:nth-child(3) .lineup-name,
+.lineup-item:nth-child(5) .lineup-name {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+.lineup-item.on .lineup-name {
+  color: var(--warn);
+}
+.lineup-earths {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+}
+.lineup-earths img {
+  width: var(--u);
+  height: var(--u);
+  animation: pop-in 300ms ease both;
+  filter: drop-shadow(0 0 3px #000);
+}
+.lineup-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 16px 16px calc(var(--u) * 7);
+  padding: 12px 18px;
+  font-size: 18px;
+}
+.lineup-info h2 {
+  color: var(--warn);
+  font-size: 26px;
+}
+.lineup-info .note {
+  margin-left: auto;
+}
+
+/* ---------- Işık yolculuğu ---------- */
+.light {
+  position: absolute;
+  inset: 0;
+  padding: 68px 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+.light-head h2 {
+  font-size: 28px;
+}
+.light-head p {
+  font-size: 18px;
+  max-width: 900px;
+  color: var(--text-dim);
+}
+.light-strip {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+}
+.light-sun {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 70px;
+  height: 70px;
+  margin: -35px 0 0 -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6cf, #ffc145 55%, #ff8a1f);
+  box-shadow: 0 0 50px 12px rgba(255, 160, 40, 0.6);
+}
+.light-line,
+.light-beam {
+  position: absolute;
+  top: 50%;
+  left: 3%;
+  height: 3px;
+  margin-top: -1px;
+  border-radius: 3px;
+}
+.light-line {
+  right: 4%;
+  background: var(--line);
+}
+.light-beam {
+  background: linear-gradient(90deg, transparent, #fff3b0);
+  box-shadow: 0 0 14px #ffd43b;
+}
+.light-dot {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 26px 8px #ffe066;
+}
+.light-stop {
+  position: absolute;
+  top: 50%;
+}
+.light-stop i {
+  position: absolute;
+  width: 2px;
+  left: -1px;
+  background: var(--line);
+}
+.light-stop.on i {
+  background: var(--warn);
+}
+.light-tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--text-dim);
+}
+.light-tag img {
+  height: 30px;
+}
+.light-tag b {
+  font-family: var(--font-head);
+  font-size: 18px;
+}
+.light-tag em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--warn);
+}
+.light-stop.on .light-tag {
+  color: var(--text);
+}
+/* İç gezegenler gerçekte çok yakın: etiketleri basamak basamak */
+.lane-0 i { height: 130px; bottom: 0; }
+.lane-0 .light-tag { bottom: 124px; left: 6px; }
+.lane-1 i { height: 80px; bottom: 0; }
+.lane-1 .light-tag { bottom: 74px; left: 6px; }
+.lane-2 i { height: 124px; top: 0; }
+.lane-2 .light-tag { top: 110px; left: 6px; }
+.lane-3 i { height: 70px; top: 0; }
+.lane-3 .light-tag { top: 56px; left: 6px; }
+.lane-4 i { height: 34px; bottom: 0; }
+.lane-4 .light-tag { bottom: 38px; left: 0; transform: translateX(-50%); flex-direction: column; gap: 2px; }
+.light-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.light-clock {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 18px;
+  min-width: 220px;
+}
+.light-clock b {
+  font-family: var(--font-head);
+  font-size: 24px;
+  color: var(--warn);
+}
+.light-say {
+  flex: 1;
+}

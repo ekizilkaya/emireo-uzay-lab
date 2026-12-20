@@ -1,0 +1,397 @@
+.moon-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 14px 12px;
+}
+.stage-tag {
+  position: absolute;
+  top: 10px;
+  background: rgba(8, 10, 32, 0.72);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+.tag-left { left: 10px; }
+.tag-right { right: 10px; }
+
+.phases,
+.eclipse,
+.season {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  grid-template-rows: 1fr auto;
+  gap: 10px;
+}
+.phases-stage,
+.eclipse-stage,
+.season-stage {
+  cursor: grab;
+  background: #05061a;
+}
+.eclipse-stage {
+  cursor: default;
+}
+.phases-stage:active,
+.season-stage:active {
+  cursor: grabbing;
+}
+.phases-side,
+.eclipse-side,
+.season-side {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: auto;
+}
+.view-title {
+  font-size: 20px;
+  color: var(--text-dim);
+}
+.view-box {
+  flex: 1;
+  min-height: 190px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 120%, #1b2257, #04051a 70%);
+  position: relative;
+}
+.view-box.small {
+  min-height: 130px;
+}
+.moon-view {
+  position: absolute;
+  inset: 0;
+}
+.moon-view-flat,
+.view-hidden {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-faint);
+  font-weight: 700;
+}
+.phase-name {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.phase-name h3 {
+  font-size: 27px;
+  color: var(--warn);
+}
+.phase-nums {
+  display: flex;
+  gap: 8px;
+}
+.scale-btn {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+}
+.true-scale {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 54px;
+  background: rgba(8, 10, 32, 0.94);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 700;
+}
+.ts-row {
+  display: grid;
+  grid-template-columns: repeat(31, 1fr) 0.27fr;
+  align-items: center;
+}
+.ts-row img {
+  width: 100%;
+}
+.ts-ghost {
+  opacity: 0.28;
+  animation: ts-in 300ms ease both;
+}
+@keyframes ts-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+.phases-bar,
+.eclipse-bar,
+.season-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 14px;
+}
+.phases-range {
+  flex: 1;
+  min-width: 120px;
+}
+.phase-row {
+  display: flex;
+  gap: 4px;
+}
+.phase-btn {
+  border: 2px solid transparent;
+  background: transparent;
+  border-radius: 12px;
+  padding: 4px;
+  cursor: pointer;
+}
+.phase-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+.phase-btn.on {
+  border-color: var(--warn);
+}
+.phase-btn:disabled {
+  cursor: default;
+}
+.hunt {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hunt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hunt-target {
+  display: grid;
+  place-items: center;
+}
+.hunt-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.hunt-msg {
+  font-weight: 800;
+  width: 100%;
+}
+
+/* Tutulmalar */
+.seg {
+  display: flex;
+  gap: 6px;
+}
+.seg .btn {
+  flex: 1;
+}
+.sky-canvas {
+  margin: 0;
+  position: relative;
+}
+.sky-canvas canvas {
+  width: 100%;
+  display: block;
+  border-radius: 14px;
+}
+.sky-canvas figcaption {
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+  font-weight: 700;
+}
+.eclipse-result {
+  min-height: 112px;
+}
+.eclipse-result h3 {
+  font-size: 24px;
+  color: var(--warn);
+}
+.warn-note {
+  color: #ffd8a8;
+}
+@media (max-height: 820px) {
+  .sky-canvas canvas {
+    height: 178px;
+    object-fit: cover;
+  }
+  .eclipse-result {
+    min-height: 92px;
+  }
+}
+.eclipse-ctl {
+  flex: 1;
+  min-width: 150px;
+}
+.eclipse-got {
+  display: flex;
+  gap: 6px;
+  font-size: 24px;
+}
+.eclipse-got .off {
+  filter: grayscale(1) brightness(0.45);
+}
+
+/* Mevsimler */
+.season-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--warn);
+  pointer-events: none;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px #000;
+}
+.season-date {
+  font-size: 30px;
+  color: var(--warn);
+}
+.place {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 8px 12px;
+}
+.place-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.place-season {
+  font-family: var(--font-head);
+  font-size: 20px;
+}
+.place-body {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.place-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.daybar {
+  height: 14px;
+  border-radius: 10px;
+  background: #11153a;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+.daybar i {
+  background: linear-gradient(90deg, #ff922b, #ffe066, #ff922b);
+}
+
+/* Bu gece */
+.tonight {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 10px;
+}
+.tonight > section {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow: auto;
+}
+.tonight h2 {
+  font-size: 23px;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  flex: 1;
+}
+.cal-head {
+  text-align: center;
+  font-weight: 800;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+.cal-day {
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 3px 0;
+  color: var(--text-dim);
+  font-weight: 700;
+  font-size: 13px;
+}
+.cal-day:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.cal-day.on {
+  border-color: var(--warn);
+  color: var(--text);
+}
+.cal-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tonight-events ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tonight-events li {
+  display: flex;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+.tonight-events li div {
+  display: flex;
+  flex-direction: column;
+}
+.ev-icon {
+  font-size: 26px;
+}
+.tonight-cons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.eclipse-tr {
+  font-size: 15px;
+  color: var(--text-dim);
+}
+.eclipse-tr b {
+  color: var(--accent-2);
+}
